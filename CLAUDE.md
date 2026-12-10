@@ -50,11 +50,11 @@ Three JS bundles loaded by Chrome's extension runtime:
 | `dist/assets/export-ZZotpHiB.js` | PDF generation via jsPDF |
 | `dist/getperm.html` | Popup page shown when mic permission is needed (opened via `window.open`) |
 | `dist/getperm.js` | Calls `getUserMedia`, sends `DX_PERM_OK`/`DX_PERM_ERR` to sidebar, closes popup |
-| `dist/icons/` | Extension icons at 16/32/48/128 px |
+| `dist/icons/` | Extension icons at 16/32/48/128 px, rendered from `icon.svg` |
 
 ## Storage
 
-All data lives in `chrome.storage.local`:
+All data lives in `chrome.storage.local`. `pageUrl` is the page URL **without its `#hash`**, read at the moment of each read/write (content script `pu()`, sidebar normalises the tab URL in `et()`), so pages that rewrite their URL after load (e.g. Shopify stripping `?_ab=0&_fd=0&_sc=1` via `history.replaceState`) still match between page and sidebar:
 
 | Key | Value | Written by |
 |---|---|---|
